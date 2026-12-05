@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم — محمد سمير مصباح</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f7f1e6'/%3E%3Cpath d='M14 54V30c0-10 8-18 18-18s18 8 18 18v24' fill='none' stroke='%23a9502f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin">
+
+<header class="admin-bar">
+  <div class="wrap admin-bar-inner">
+    <div class="admin-brand">
+      <span class="admin-mark" aria-hidden="true">◆</span>
+      <div>
+        <strong>لوحة التحكم</strong>
+        <span>محتوى موقع محمد سمير مصباح</span>
+      </div>
+    </div>
+    <div class="admin-actions">
+      <button class="btn btn-ghost" id="btnPreview" type="button">معاينة</button>
+      <button class="btn btn-ghost" id="btnSave" type="button">حفظ المسودة</button>
+      <button class="btn btn-primary" id="btnExport" type="button">تصدير content.js</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap admin-status">
+  <p id="status" role="status">جاهز. أي تعديل بيتحفظ كمسودة في المتصفح لحد ما تصدّر الملف.</p>
+  <p id="draftNote" hidden>
+    بتشتغل على مسودة محفوظة.
+    <button type="button" class="link-btn" id="btnDiscard">تجاهل المسودة وارجع لنسخة الموقع</button>
+  </p>
+</div>
+
+<main class="wrap admin-main">
+  <nav class="admin-nav" id="adminNav" aria-label="أقسام المحتوى">
+    <button type="button" class="tab is-active" data-tab="meta">الهوية والتواصل</button>
+    <button type="button" class="tab" data-tab="about">عن الكاتب</button>
+    <button type="button" class="tab" data-tab="books">الإصدارات</button>
+    <button type="button" class="tab" data-tab="articles">المقالات</button>
+    <button type="button" class="tab" data-tab="poems">القصائد</button>
+    <button type="button" class="tab" data-tab="links">الروابط</button>
+  </nav>
+
+  <section class="admin-panel" id="panel" aria-live="polite"></section>
+</main>
+
+<details class="wrap admin-help">
+  <summary>إزاي التعديل يظهر على الموقع المنشور؟</summary>
+  <ol>
+    <li>عدّل اللي تحبه هنا، واضغط <strong>حفظ المسودة</strong> عشان تشوفه في <strong>معاينة</strong>.</li>
+    <li>لما ترتاح للشكل، اضغط <strong>تصدير content.js</strong>؛ هينزل ملف اسمه <code dir="ltr">content.js</code> على جهازك.</li>
+    <li>افتح مستودع الموقع على GitHub، وادخل على <code dir="ltr">assets/content.js</code>، واختار <em>Edit</em>، وامسح المحتوى القديم والصق الجديد، وبعدين <em>Commit changes</em>.</li>
+    <li>استنى دقيقة تقريبًا، وحدّث الصفحة؛ التعديل هيكون ظاهر.</li>
+  </ol>
+  <p class="admin-note">التعديلات هنا محفوظة في المتصفح اللي بتستخدمه بس. الملف المصدَّر هو اللي بيوصل للموقع.</p>
+</details>
+
+<script src="assets/content.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
