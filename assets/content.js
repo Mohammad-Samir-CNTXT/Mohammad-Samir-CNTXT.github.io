@@ -10,7 +10,7 @@ window.SITE_CONTENT = {
     "eyebrow": "شاعر عامية · صحفي ثقافي ",
     "tagline": "أدمج بين الإبداع الأدبي، والتدوين الثقافي، وتوظيف التقنيات اللغوية في إثراء المحتوى العربي الرقمي.",
     "email": "m.samirwords@gmail.com",
-    "portrait": "https://drive.google.com/file/d/1ER3dIrerlLkE8W7C3CGj2Y2mHxdVwT8b/view?usp=drive_link",
+    "portrait": "assets/img/portrait.jpg",
     "soundcloud": "https://soundcloud.com/mohamed-samir-7/sets/mopqysjwh3vt"
   },
   "about": {

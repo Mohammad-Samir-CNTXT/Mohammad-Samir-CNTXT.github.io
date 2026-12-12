@@ -46,6 +46,7 @@
     if (!url) return "";
     var u = String(url).trim();
     if (/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(u)) return u;
+    if (/^[a-z0-9._\/-]+$/i.test(u) && u.indexOf("..") === -1) return u;
     return "";
   }
 
@@ -115,13 +116,28 @@
       listen.hidden = false;
     }
 
+    /* الصورة الشخصية جوه فتحة القوس. لو الصورة ما اتحمّلتش، القوس الشبكي يرجع يظهر
+       بدل ما مكانها يفضل فاضي. */
     var portrait = $("#portraitImg");
-    var pUrl = safeUrl(meta.portrait);
-    if (portrait && pUrl) {
-      portrait.src = pUrl;
-      portrait.hidden = false;
-      var art = document.querySelector(".hero-art .arch");
-      if (art) art.hidden = true;
+    var lattice = document.querySelector(".hero-art .arch-fill");
+    function showPortrait() {
+      if (lattice) lattice.style.display = "none";
+      if (portrait) portrait.style.display = "";
+    }
+    function showArch() {
+      if (portrait) portrait.style.display = "none";
+      if (lattice) lattice.style.display = "";
+    }
+    if (portrait) {
+      portrait.addEventListener("load", showPortrait);
+      portrait.addEventListener("error", showArch);
+      var pUrl = safeUrl(meta.portrait);
+      if (pUrl) {
+        if (portrait.getAttribute("href") !== pUrl) portrait.setAttribute("href", pUrl);
+        showPortrait();
+      } else {
+        showArch();
+      }
     }
   }
 

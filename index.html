@@ -70,9 +70,9 @@
           <a class="btn btn-ghost" id="listenBtn" href="#" hidden>استمع للقصائد</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <img id="portraitImg" class="portrait" alt="محمد سمير مصباح" hidden>
-        <svg class="arch" viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <div class="hero-art">
+        <svg class="arch" viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="محمد سمير مصباح في مكتبه" focusable="false">
+          <title>محمد سمير مصباح في مكتبه</title>
           <defs>
             <pattern id="lattice" width="30" height="30" patternUnits="userSpaceOnUse">
               <path d="M15 1 L29 15 L15 29 L1 15 Z" fill="none" stroke="currentColor" stroke-width="1"/>
@@ -89,12 +89,13 @@
           <g class="arch-fill" clip-path="url(#archInner)">
             <rect x="96" y="78" width="228" height="462" fill="url(#lattice)" opacity=".38"/>
           </g>
-          <path d="M96 540 V236 C96 164 146 104 210 78 C274 104 324 164 324 236 V540" fill="none" stroke="currentColor" stroke-width="1.4"/>
           <g class="arch-frieze">
             <line x1="24" y1="500" x2="396" y2="500" stroke="currentColor" stroke-width="1" opacity=".7"/>
             <line x1="24" y1="512" x2="396" y2="512" stroke="currentColor" stroke-width="1" opacity=".7"/>
             <line x1="24" y1="540" x2="396" y2="540" stroke="currentColor" stroke-width="1.4"/>
           </g>
+          <image id="portraitImg" class="arch-image" href="assets/img/portrait.jpg" x="96" y="78" width="228" height="462" preserveAspectRatio="xMidYMid slice" clip-path="url(#archInner)"/>
+          <path d="M96 540 V236 C96 164 146 104 210 78 C274 104 324 164 324 236 V540" fill="none" stroke="currentColor" stroke-width="1.4"/>
         </svg>
       </div>
     </div>

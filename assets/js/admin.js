@@ -170,7 +170,7 @@
         box.appendChild(field({ label: "السطر الصغير فوق الاسم", type: "text" }, m.eyebrow, function (v) { m.eyebrow = v; }));
         box.appendChild(field({ label: "الجملة المختصرة", type: "textarea", rows: 3 }, m.tagline, function (v) { m.tagline = v; }));
         box.appendChild(field({ label: "البريد الإلكتروني", type: "text", dir: "ltr", hint: "بيظهر في قسم «تواصل» وفي نموذج المراسلة." }, m.email, function (v) { m.email = v; }));
-        box.appendChild(field({ label: "رابط الصورة الشخصية", type: "url", hint: "اختياري. لو فاضي، بيظهر رسم القوس بدل الصورة." }, m.portrait, function (v) { m.portrait = v; }));
+        box.appendChild(field({ label: "رابط الصورة الشخصية", type: "text", dir: "ltr", hint: "مسار صورة جوه المستودع زي assets/img/portrait.jpg، أو رابط صورة مباشر (لازم يفتح صورة لوحده مش صفحة عرض زي روابط جوجل درايف). لو فاضي، بيظهر رسم القوس بدل الصورة." }, m.portrait, function (v) { m.portrait = v; }));
         box.appendChild(field({ label: "رابط ساوند كلاود", type: "url", hint: "اختياري. لو موجود، بيظهر زرار «استمع للقصائد»." }, m.soundcloud, function (v) { m.soundcloud = v; }));
         return box;
       }

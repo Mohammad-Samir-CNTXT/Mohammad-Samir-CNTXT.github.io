@@ -273,18 +273,14 @@ p:last-child { margin-bottom: 0; }
   align-items: center;
 }
 .arch {
-  width: min(100%, 360px);
+  width: min(100%, 420px);
   height: auto;
   color: var(--terra);
   opacity: .92;
 }
 .arch-fill { color: var(--terra); }
-.portrait {
-  width: min(100%, 360px);
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 200px 200px 3px 3px;
-  filter: saturate(.92) contrast(1.02);
+.arch-image {
+  filter: saturate(.94) contrast(1.03);
 }
 
 /* -------------------------------------------------------------- sections */
@@ -626,8 +622,7 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .hero-art { order: -1; justify-content: flex-start; }
-  .arch { width: min(62%, 260px); }
-  .portrait { width: min(62%, 260px); }
+  .arch { width: min(70%, 300px); }
   .about-grid { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
 }
