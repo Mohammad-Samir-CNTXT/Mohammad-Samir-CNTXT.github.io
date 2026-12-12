@@ -170,23 +170,42 @@
     clear(list);
     var books = (content.books || []).filter(function (b) { return b && b.title; });
     books.forEach(function (b) {
-      var cover = el("div", { class: "book-cover", "aria-hidden": "true" }, [
-        el("span", { class: "cover-title", text: b.title }),
-        el("span", { class: "cover-pub", text: b.publisher || "" })
-      ]);
+      var coverSrc = safeUrl(b.cover);
+      var cover = coverSrc
+        ? el("div", { class: "book-cover book-cover--photo" }, [
+            el("img", {
+              class: "cover-img",
+              src: coverSrc,
+              alt: b.coverAlt || ("غلاف " + b.title),
+              loading: "lazy",
+              decoding: "async",
+              width: "600",
+              height: "804"
+            })
+          ])
+        : el("div", { class: "book-cover", "aria-hidden": "true" }, [
+            el("span", { class: "cover-title", text: b.title }),
+            el("span", { class: "cover-pub", text: b.publisher || "" })
+          ]);
       var body = el("div", { class: "book-body" }, [
         el("h3", { text: b.title }),
         el("p", { class: "book-meta", text: [b.publisher, b.date].filter(Boolean).join(" · ") }),
         b.description ? el("p", { class: "book-desc", text: b.description }) : null
       ]);
+      var links = [];
       var url = safeUrl(b.url);
-      if (url) {
-        body.appendChild(el("a", {
-          class: "book-link",
-          href: url,
-          target: "_blank",
-          rel: "noopener"
-        }, [b.urlLabel || "تفاصيل الكتاب", el("span", { text: "↗", "aria-hidden": "true" })]));
+      if (url) links.push({ href: url, label: b.urlLabel || "تفاصيل الكتاب" });
+      var buyUrl = safeUrl(b.buyUrl);
+      if (buyUrl) links.push({ href: buyUrl, label: b.buyLabel || "للشراء" });
+      if (links.length) {
+        body.appendChild(el("div", { class: "book-links" }, links.map(function (l) {
+          return el("a", {
+            class: "book-link",
+            href: l.href,
+            target: "_blank",
+            rel: "noopener"
+          }, [l.label, el("span", { text: "↗", "aria-hidden": "true" })]);
+        })));
       }
       list.appendChild(el("article", { class: "book" }, [cover, body]));
     });

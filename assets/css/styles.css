@@ -431,6 +431,24 @@ p:last-child { margin-bottom: 0; }
   border-bottom: 1px solid currentColor;
   padding-bottom: 2px;
 }
+.book-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.4rem;
+}
+/* غلاف حقيقي: الصورة تحل محل الغلاف المرسوم */
+.book-cover--photo {
+  background: none;
+  padding: 0;
+  box-shadow: 0 16px 30px -22px rgba(31,26,21,.75);
+}
+.book-cover--photo::after { display: none; }
+.book-cover--photo .cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+}
 
 .poems { margin-top: clamp(2rem, 4vw, 3rem); }
 .poems-list { list-style: none; padding: 0; margin: 0; }
