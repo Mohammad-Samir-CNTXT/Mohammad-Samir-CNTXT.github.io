@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قصائد — محمد سمير مصباح</title>
+<meta name="description" content="قصائد محمد سمير مصباح، شاعر عامية مصري: نصوص كاملة بتواريخ كتابتها.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="قصائد — محمد سمير مصباح">
+<meta property="og:description" content="قصائد محمد سمير مصباح، شاعر عامية مصري: نصوص كاملة بتواريخ كتابتها.">
+<meta property="og:url" content="https://mohammad-samir-cntxt.github.io/poems.html">
+<link rel="canonical" href="https://mohammad-samir-cntxt.github.io/poems.html">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .poems-page{padding:56px 0 80px}
+  .poems-page .section-head{margin-bottom:24px}
+  .poem-search{width:100%;max-width:420px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--card);color:var(--ink);font:inherit;margin-bottom:22px}
+  .poem-search:focus{outline:2px solid var(--terra-soft);outline-offset:1px}
+  .poem-list{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+  .poem-list a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:border-color .2s var(--ease),transform .2s var(--ease)}
+  .poem-list a:hover{border-color:var(--terra-soft);transform:translateY(-1px)}
+  .poem-list .p-title{font-size:1.12rem;font-weight:700}
+  .poem-list .p-date{font-size:.85rem;color:var(--muted)}
+  .poem-count{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  .poem-view{display:none}
+  .poem-view.is-open{display:block}
+  .poem-view .back{display:inline-block;margin-bottom:18px;color:var(--terra);text-decoration:none;font-size:.95rem}
+  .poem-view h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 6px}
+  .poem-view .p-date{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+  .poem-text{white-space:pre-line;line-height:2.1;font-size:1.08rem;color:var(--ink-soft);max-width:38rem}
+  .is-hidden{display:none}
+  .empty{color:var(--muted);padding:18px 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">محمد سمير مصباح</a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#about">عن الكاتب</a>
+      <a href="index.html#works">الإصدارات</a>
+      <a href="poems.html" aria-current="page">قصائد</a>
+      <a href="index.html#articles">المقالات</a>
+      <a href="index.html#contact">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="section">
+  <div class="wrap poems-page">
+    <div id="listView">
+      <header class="section-head">
+        <p class="eyebrow">شعر</p>
+        <h2 class="section-title">قصائد</h2>
+      </header>
+      <input class="poem-search" id="poemSearch" type="search" placeholder="ابحث بعنوان القصيدة" aria-label="بحث في القصائد">
+      <p class="poem-count" id="poemCount"></p>
+      <ul class="poem-list" id="poemList"></ul>
+      <p class="empty" id="poemEmpty" hidden>مفيش قصيدة بالعنوان ده.</p>
+    </div>
+    <article class="poem-view" id="poemView">
+      <a class="back" href="poems.html">→ كل القصائد</a>
+      <h1 id="poemTitle"></h1>
+      <p class="p-date" id="poemDate"></p>
+      <div class="poem-text" id="poemBody"></div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="copyright">© <span id="year">2026</span> محمد سمير مصباح. جميع الحقوق محفوظة.</p>
+    <p class="footer-links">
+      <a href="https://soundcloud.com/mohamed-samir-7/sets/mopqysjwh3vt" target="_blank" rel="noopener">ساوند كلاود</a>
+      <a href="https://www.goodreads.com/mohamedsamir" target="_blank" rel="noopener">جودريدز</a>
+      <a href="https://www.linkedin.com/in/mohamed-samir-pm/" target="_blank" rel="noopener">لينكد إن</a>
+      <a href="https://x.com/M_SamirMosbah" target="_blank" rel="noopener">إكس</a>
+      <a href="https://www.youtube.com/@mohamed3samir" target="_blank" rel="noopener">يوتيوب</a>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/poems.js"></script>
+<script>
+(function(){
+  var poems = (window.SITE_POEMS || []).filter(function(p){ return p && p.title; });
+  var listView = document.getElementById('listView');
+  var list = document.getElementById('poemList');
+  var empty = document.getElementById('poemEmpty');
+  var count = document.getElementById('poemCount');
+  var search = document.getElementById('poemSearch');
+  var view = document.getElementById('poemView');
+
+  function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+  function renderList(filter){
+    var q = (filter||'').trim();
+    var items = poems.filter(function(p){ return !q || p.title.indexOf(q) !== -1; });
+    list.innerHTML = items.map(function(p){
+      return '<li><a href="#'+esc(p.slug)+'"><span class="p-title">'+esc(p.title)+'</span><span class="p-date">'+esc(p.date||'')+'</span></a></li>';
+    }).join('');
+    empty.hidden = items.length > 0;
+    count.textContent = items.length + ' قصيدة';
+  }
+
+  function showPoem(slug){
+    var p = poems.filter(function(x){ return x.slug === slug; })[0];
+    if (!p){ listView.classList.remove('is-hidden'); view.classList.remove('is-open'); return; }
+    document.getElementById('poemTitle').textContent = p.title;
+    document.getElementById('poemDate').textContent = p.date || '';
+    document.getElementById('poemBody').textContent = p.body || '';
+    document.title = p.title + ' — محمد سمير مصباح';
+    listView.classList.add('is-hidden');
+    view.classList.add('is-open');
+    window.scrollTo(0,0);
+  }
+
+  function route(){
+    var slug = decodeURIComponent((location.hash||'').replace(/^#/,''));
+    if (slug) showPoem(slug);
+    else { view.classList.remove('is-open'); listView.classList.remove('is-hidden'); document.title='قصائد — محمد سمير مصباح'; }
+  }
+
+  search.addEventListener('input', function(){ renderList(search.value); });
+  window.addEventListener('hashchange', route);
+  document.getElementById('year').textContent = new Date().getFullYear();
+  renderList('');
+  route();
+})();
+</script>
+</body>
+</html>
