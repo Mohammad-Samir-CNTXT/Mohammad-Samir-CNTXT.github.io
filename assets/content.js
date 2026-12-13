@@ -29,7 +29,7 @@ window.SITE_CONTENT = {
       },
       {
         "label": "صحافة ثقافية",
-        "value": "مدى مصر · المنصة · الخليج · مصر المحروسة"
+        "value": "مدى مصر · المنصة · أخبار الأدب · الأهرام العربي · الخليج · مصر المحروسة"
       },
       {
         "label": "الإقامة",
@@ -122,17 +122,17 @@ window.SITE_CONTENT = {
   "poems": [],
   "links": [
     {
-      "label": "ساوند كلاود",
+      "label": "SoundCloud",
       "icon": "soundcloud",
       "url": "https://soundcloud.com/mohamed-samir-7/sets/mopqysjwh3vt"
     },
     {
-      "label": "جودريدز",
+      "label": "Goodreads",
       "icon": "goodreads",
       "url": "https://www.goodreads.com/mohamedsamir"
     },
     {
-      "label": "لينكد إن",
+      "label": "Linkedin",
       "icon": "linkedin",
       "url": "https://www.linkedin.com/in/mohamed-samir-pm/"
     },
@@ -142,12 +142,12 @@ window.SITE_CONTENT = {
       "url": "https://x.com/M_SamirMosbah"
     },
     {
-      "label": "يوتيوب",
-      "icon": "YouTube",
+      "label": "YouTube",
+      "icon": "youtube",
       "url": "https://www.youtube.com/@mohamed3samir"
     },
     {
-      "label": "مقالاته في مدى مصر",
+      "label": "مقالات في مدى مصر",
       "icon": "link",
       "url": "https://www.madamasr.com/contributor/%D9%85%D8%AD%D9%85%D8%AF-%D8%B3%D9%85%D9%8A%D8%B1-%D9%85%D8%B5%D8%A8%D8%A7%D8%AD/"
     }
