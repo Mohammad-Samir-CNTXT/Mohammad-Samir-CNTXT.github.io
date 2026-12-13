@@ -43,6 +43,8 @@ window.SITE_CONTENT = {
       "publisher": "الهيئة العامة لقصور الثقافة",
       "date": "ديسمبر 2015",
       "description": "ديوان شعر بالعامية المصرية، صدر عن الهيئة العامة لقصور الثقافة.",
+      "cover": "assets/img/cover_UNCP162FTW.png",
+      "coverAlt": "غلاف ديوان «من أسباب البكا» لمحمد سمير مصباح، الهيئة العامة لقصور الثقافة",
       "url": "https://www.goodreads.com/mohamedsamir",
       "urlLabel": "الكتاب على جودريدز"
     },
