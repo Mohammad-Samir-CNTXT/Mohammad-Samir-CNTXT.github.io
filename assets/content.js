@@ -135,6 +135,16 @@ window.SITE_CONTENT = {
       "url": "https://www.linkedin.com/in/mohamed-samir-pm/"
     },
     {
+      "label": "X",
+      "icon": "X",
+      "url": "https://x.com/M_SamirMosbah"
+    },
+    {
+      "label": "يوتيوب",
+      "icon": "YouTube",
+      "url": "https://www.youtube.com/@mohamed3samir"
+    },
+    {
       "label": "مقالاته في مدى مصر",
       "icon": "link",
       "url": "https://www.madamasr.com/contributor/%D9%85%D8%AD%D9%85%D8%AF-%D8%B3%D9%85%D9%8A%D8%B1-%D9%85%D8%B5%D8%A8%D8%A7%D8%AD/"
