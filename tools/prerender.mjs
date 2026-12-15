@@ -181,7 +181,7 @@ const graph = [
     name: meta.name || "محمد سمير مصباح",
     alternateName: "Mohamed Samir Mesbah",
     url: SITE,
-    image: abs("assets/img/portrait.jpg"),
+    image: abs("assets/img/og-mohamed.jpg"),
     jobTitle: "مدير مشاريع بيانات الذكاء الاصطناعي",
     description: (meta.role ? meta.role + ". " : "") + (meta.tagline || ""),
     email: "mailto:" + (meta.email || ""),
