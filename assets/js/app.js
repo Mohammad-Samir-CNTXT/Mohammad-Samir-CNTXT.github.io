@@ -193,12 +193,22 @@
         b.description ? el("p", { class: "book-desc", text: b.description }) : null
       ]);
       var links = [];
+      var downloadUrl = safeUrl(b.downloadUrl);
+      if (downloadUrl) links.push({ href: downloadUrl, label: b.downloadLabel || "تحميل الكتاب", download: true });
       var url = safeUrl(b.url);
       if (url) links.push({ href: url, label: b.urlLabel || "تفاصيل الكتاب" });
       var buyUrl = safeUrl(b.buyUrl);
       if (buyUrl) links.push({ href: buyUrl, label: b.buyLabel || "للشراء" });
       if (links.length) {
         body.appendChild(el("div", { class: "book-links" }, links.map(function (l) {
+          if (l.download) {
+            return el("a", {
+              class: "btn btn-primary",
+              href: l.href,
+              target: "_blank",
+              rel: "noopener"
+            }, [el("span", { text: "⤓", "aria-hidden": "true" }), l.label]);
+          }
           return el("a", {
             class: "book-link",
             href: l.href,

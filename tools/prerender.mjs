@@ -84,6 +84,8 @@ const worksHtml = books
         )}</span><span class="cover-pub">${esc(b.publisher || "")}</span></div>`;
     const metaLine = [b.publisher, b.date].filter(Boolean).join(" · ");
     const links = [];
+    const download = safeUrl(b.downloadUrl);
+    if (download) links.push({ href: download, label: b.downloadLabel || "تحميل الكتاب", download: true });
     const url = safeUrl(b.url);
     if (url) links.push({ href: url, label: b.urlLabel || "تفاصيل الكتاب" });
     const buy = safeUrl(b.buyUrl);
@@ -92,9 +94,11 @@ const worksHtml = books
       ? `<div class="book-links">${links
           .map(
             (l) =>
-              `<a class="book-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(
-                l.label
-              )}<span aria-hidden="true">↗</span></a>`
+              l.download
+                ? `<a class="btn btn-primary" href="${esc(l.href)}" target="_blank" rel="noopener"><span aria-hidden="true">⤓</span>${esc(l.label)}</a>`
+                : `<a class="book-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(
+                    l.label
+                  )}<span aria-hidden="true">↗</span></a>`
           )
           .join("")}</div>`
       : "";

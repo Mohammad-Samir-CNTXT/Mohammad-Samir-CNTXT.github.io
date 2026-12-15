@@ -46,7 +46,9 @@ window.SITE_CONTENT = {
       "cover": "assets/img/cover_UNCP162FTW.png",
       "coverAlt": "غلاف ديوان «من أسباب البكا» لمحمد سمير مصباح، الهيئة العامة لقصور الثقافة",
       "url": "https://www.goodreads.com/mohamedsamir",
-      "urlLabel": "الكتاب على جودريدز"
+      "urlLabel": "الكتاب على جودريدز",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1wDJQPtPvggCm9a3K45Q-rS8zwzEOaqx8",
+      "downloadLabel": "حمّل الديوان PDF"
     },
     {
       "title": "هشاشة الوعي… حين يذوب الإنسان في الآلة",
