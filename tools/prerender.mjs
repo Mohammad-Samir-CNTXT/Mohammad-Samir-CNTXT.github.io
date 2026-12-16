@@ -57,6 +57,30 @@ function isoDate(text) {
   return month ? year[0] + "-" + String(AR_MONTHS[month]).padStart(2, "0") : year[0];
 }
 
+/* "4 يناير 2022" أو "٤ ديسمبر ٢٠١٢" أو "١–٢ يونيو ٢٠١١" -> "YYYY-MM-DD" */
+const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const toLatinDigits = (s) =>
+  String(s || "").replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)));
+
+function isoDay(text) {
+  const s = toLatinDigits(text);
+  const year = /(19|20)\d{2}/.exec(s);
+  const day = /(\d{1,2})/.exec(s);
+  const month = Object.keys(AR_MONTHS).find((m) => s.indexOf(m) !== -1);
+  if (!year || !day || !month) return null;
+  return year[0] + "-" + String(AR_MONTHS[month]).padStart(2, "0") + "-" + String(day[1]).padStart(2, "0");
+}
+
+/* "YYYY-MM-DD" -> "Tue, 16 Dec 2026 00:00:00 +0200" (التاريخ يوم كامل، فالساعة منتصف ليل القاهرة) */
+const RFC_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const RFC_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function rfc822(day) {
+  if (!day) return "";
+  const [y, m, d] = day.split("-").map(Number);
+  const wd = RFC_DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return `${wd}, ${String(d).padStart(2, "0")} ${RFC_MONTHS[m - 1]} ${y} 00:00:00 +0200`;
+}
+
 /* ---------------------------------------------------- الأقسام */
 const meta = C.meta || {};
 const about = C.about || {};
@@ -116,6 +140,14 @@ const worksHtml = books
   .join("\n");
 
 const articles = (C.articles || []).filter((a) => a && a.title);
+
+/* القصائد المنشورة على الموقع (assets/poems.js) */
+const poemsSandbox = { window: {} };
+vm.createContext(poemsSandbox);
+vm.runInContext(readFileSync(resolve(ROOT, "assets/poems.js"), "utf8"), poemsSandbox, {
+  filename: "assets/poems.js"
+});
+const poems = (poemsSandbox.window.SITE_POEMS || []).filter((p) => p && p.title && p.slug);
 const articlesHtml = articles
   .map((a) => {
     const url = safeUrl(a.url);
@@ -214,6 +246,29 @@ books.forEach((b, i) => {
   graph.push(node);
 });
 
+if (articles.length) {
+  graph.push({
+    "@type": "ItemList",
+    "@id": SITE + "#articles",
+    name: "مقالات منشورة",
+    numberOfItems: articles.length,
+    itemListElement: articles.map((a, i) => {
+      const item = {
+        "@type": "Article",
+        headline: a.title,
+        url: safeUrl(a.url),
+        inLanguage: "ar",
+        author: { "@id": personId }
+      };
+      const day = isoDay(a.date);
+      if (day) item.datePublished = day;
+      if (a.excerpt) item.description = a.excerpt;
+      if (a.outlet) item.publisher = { "@type": "Organization", name: a.outlet };
+      return { "@type": "ListItem", position: i + 1, item };
+    })
+  });
+}
+
 const jsonld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2);
 
 /* ------------------------------------------- ملء المناطق في HTML */
@@ -266,12 +321,76 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>1.0</priority>
 ${images}
   </url>
+  <url>
+    <loc>${SITE}feed.xml</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>
+`;
+
+/* -------------------------------------------------------- feed.xml */
+const feedEntries = [];
+
+articles.forEach((a) => {
+  const link = safeUrl(a.url);
+  if (!/^https?:/i.test(link)) return;
+  feedEntries.push({
+    title: a.title,
+    link,
+    day: isoDay(a.date),
+    category: a.outlet || "",
+    description: a.excerpt || ""
+  });
+});
+
+poems.forEach((p) => {
+  const body = String(p.body || "").replace(/\s+/g, " ").trim();
+  feedEntries.push({
+    title: p.title,
+    link: SITE + "poems.html#" + encodeURIComponent(p.slug),
+    day: isoDay(p.date),
+    category: "شعر",
+    description: body.length > 240 ? body.slice(0, 240).trim() + "…" : body
+  });
+});
+
+feedEntries.sort((a, b) => String(b.day || "").localeCompare(String(a.day || "")));
+
+const feedItemsXml = feedEntries
+  .map((e) => {
+    const parts = [
+      `      <title>${esc(e.title)}</title>`,
+      `      <link>${esc(e.link)}</link>`,
+      `      <guid isPermaLink="true">${esc(e.link)}</guid>`
+    ];
+    if (e.day) parts.push(`      <pubDate>${rfc822(e.day)}</pubDate>`);
+    if (e.category) parts.push(`      <category>${esc(e.category)}</category>`);
+    if (e.description) parts.push(`      <description>${esc(e.description)}</description>`);
+    return `    <item>\n${parts.join("\n")}\n    </item>`;
+  })
+  .join("\n");
+
+
+const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${esc((meta.name || "محمد سمير مصباح") + " — مقالات وقصائد")}</title>
+    <link>${SITE}</link>
+    <atom:link href="${SITE}feed.xml" rel="self" type="application/rss+xml" />
+    <description>${esc("مقالات وقصائد " + (meta.name || "محمد سمير مصباح") + " المنشورة.")}</description>
+    <language>ar-eg</language>
+    <lastBuildDate>${rfc822(today)}</lastBuildDate>
+${feedItemsXml}
+  </channel>
+</rss>
 `;
 
 writeFileSync(resolve(ROOT, "index.html"), html, "utf8");
 writeFileSync(resolve(ROOT, "sitemap.xml"), sitemap, "utf8");
+writeFileSync(resolve(ROOT, "feed.xml"), feed, "utf8");
 
 console.log(
-  `تم: ${books.length} كتاب، ${articles.length} مقال، ${links.length} رابط. sitemap lastmod=${today}`
+  `تم: ${books.length} كتاب، ${articles.length} مقال، ${poems.length} قصيدة، ${links.length} رابط، ${feedEntries.length} عنصر في feed.xml. sitemap lastmod=${today}`
 );

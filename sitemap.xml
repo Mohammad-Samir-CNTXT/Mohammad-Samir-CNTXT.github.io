@@ -15,4 +15,10 @@
       <image:caption>غلاف كتاب «هشاشة الوعي… حين يذوب الإنسان في الآلة» لمحمد سمير مصباح: رأس إنسان جانبي يتحول إلى شيفرة رقمية تتطاير على خلفية زرقاء داكنة</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://mohammad-samir-mesbah.github.io/feed.xml</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>
