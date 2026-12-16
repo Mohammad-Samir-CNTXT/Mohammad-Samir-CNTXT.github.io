@@ -16,6 +16,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://mohammad-samir-mesbah.github.io/poems.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mohammad-samir-mesbah.github.io/feed.xml</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>

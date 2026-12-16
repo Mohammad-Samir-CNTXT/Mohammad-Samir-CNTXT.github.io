@@ -322,6 +322,12 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${images}
   </url>
   <url>
+    <loc>${SITE}poems.html</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>${SITE}feed.xml</loc>
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
