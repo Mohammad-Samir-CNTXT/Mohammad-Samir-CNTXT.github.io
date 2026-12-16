@@ -11,6 +11,7 @@ window.SITE_CONTENT = {
     "tagline": "أدمج بين الإبداع الأدبي، والتدوين الثقافي، وتوظيف التقنيات اللغوية في إثراء المحتوى العربي الرقمي.",
     "email": "m.samirwords@gmail.com",
     "portrait": "assets/img/portrait.jpg",
+    "poemsUrl": "poems.html",
     "soundcloud": "https://soundcloud.com/mohamed-samir-7/sets/mopqysjwh3vt"
   },
   "about": {

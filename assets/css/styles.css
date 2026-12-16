@@ -698,7 +698,15 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 420px) {
   .book { grid-template-columns: 1fr; }
   .book-cover { max-width: 170px; }
-  .hero-actions .btn { flex: 1 1 auto; }
+  /* أزرار الهيرو على الموبايل: شبكة عمودين، «اقرأ القصائد» تحت «اقرأ المقالات» مباشرة */
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-actions .btn { width: 100%; }
+  #aboutBtn { order: 1; }
+  #poemsBtn { order: 2; }
+  #listenBtn { order: 3; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -107,6 +107,10 @@
     var ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc && meta.role) ogDesc.setAttribute("content", meta.role + ". " + (meta.tagline || ""));
 
+    var poemsBtn = $("#poemsBtn");
+    var poemsHref = safeUrl(meta.poemsUrl);
+    if (poemsBtn && poemsHref) poemsBtn.href = poemsHref;
+
     var listen = $("#listenBtn");
     var sc = safeUrl(meta.soundcloud);
     if (listen && sc) {
