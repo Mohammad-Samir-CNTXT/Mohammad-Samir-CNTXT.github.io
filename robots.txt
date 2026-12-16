@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://mohammad-samir-cntxt.github.io/sitemap.xml
+Sitemap: https://mohammad-samir-mesbah.github.io/sitemap.xml

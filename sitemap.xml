@@ -2,16 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://mohammad-samir-cntxt.github.io/</loc>
+    <loc>https://mohammad-samir-mesbah.github.io/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://mohammad-samir-cntxt.github.io/assets/img/portrait.jpg</image:loc>
+      <image:loc>https://mohammad-samir-mesbah.github.io/assets/img/portrait.jpg</image:loc>
       <image:caption>صورة محمد سمير مصباح</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://mohammad-samir-cntxt.github.io/assets/img/hashashat-alwai-cover.jpg</image:loc>
+      <image:loc>https://mohammad-samir-mesbah.github.io/assets/img/hashashat-alwai-cover.jpg</image:loc>
       <image:caption>غلاف كتاب «هشاشة الوعي… حين يذوب الإنسان في الآلة» لمحمد سمير مصباح: رأس إنسان جانبي يتحول إلى شيفرة رقمية تتطاير على خلفية زرقاء داكنة</image:caption>
     </image:image>
   </url>
